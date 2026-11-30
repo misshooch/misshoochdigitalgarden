@@ -111,6 +111,7 @@ const {
   userEleventySetup,
 } = require("./src/helpers/userSetup");
 const pluginLoader = require("./src/helpers/pluginLoader");
+const hashtags = require("./src/helpers/hashtags");
 const { basesPlugin } = require("./src/helpers/basesPlugin");
 
 const Image = require("@11ty/eleventy-img");
@@ -235,6 +236,17 @@ function computeAnchorAttributes(filePath, linkTitle) {
 }
 
 const tagRegex = /(^|\s|\>)(#[^\s!@#$%^&*()=+\.,\[{\]};:'"?><]+)(?!([^<]*>))/g;
+
+// A hashtag links to its tag page (/tags/<slug>/) when one exists; otherwise
+// it stays a plain tag, which the search plugin opens as a tag search.
+function tagLink(tag) {
+  const index = hashtags.getIndex();
+  const slug = hashtags.tagSlug(tag);
+  if (index.bySlug[slug]) {
+    return `<a class="tag" href="/tags/${slug}/" data-content="${tag}">${tag}</a>`;
+  }
+  return `<a class="tag" data-content="${tag}">${tag}</a>`;
+}
 
 const markdownFileTypeRegex = /\.(md|markdown)$/i;
 const isMarkdownPage = (inputPath) => inputPath && inputPath.match(markdownFileTypeRegex);
@@ -525,9 +537,20 @@ module.exports = function(eleventyConfig) {
     return (
       str &&
       str.replace(tagRegex, function(match, precede, tag) {
-        return `${precede}<a class="tag" data-content="${tag}">${tag}</a>`;
+        return `${precede}${tagLink(tag)}`;
       })
     );
+  });
+
+  // Tag pages and the related list (src/helpers/hashtags.js).
+  eleventyConfig.addFilter("tagUrl", function(tag) {
+    return hashtags.tagUrl(tag);
+  });
+  eleventyConfig.addFilter("tagHasPage", function(tag) {
+    return Boolean(hashtags.getIndex().bySlug[hashtags.tagSlug(tag)]);
+  });
+  eleventyConfig.addFilter("relatedByTags", function(url, limit) {
+    return hashtags.relatedNotes(hashtags.getIndex(), url, limit || 8);
   });
 
   eleventyConfig.addFilter("hideDataview", function(str) {
@@ -755,7 +778,7 @@ module.exports = function(eleventyConfig) {
     return (
       str &&
       str.replace(tagRegex, function(match, precede, tag) {
-        return `${precede}<a class="tag" data-content="${tag}">${tag}</a>`;
+        return `${precede}${tagLink(tag)}`;
       })
     );
   }

@@ -28,7 +28,7 @@
           <div class="header-tags">
             {% for tag in tags %}
               {% if tag != 'gardenEntry' and tag !='note' %}
-                <a class="tag">
+                <a class="tag"{% if tag | tagHasPage %} href="{{ tag | tagUrl }}"{% endif %}>
                   #{{tag}}
                 </a>
               {% endif %}

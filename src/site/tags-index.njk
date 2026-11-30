@@ -1,0 +1,16 @@
+---
+permalink: /tags/
+---
+<div class="mh-sec mh-tagpage">
+  {% if hashtags.tags.length %}
+    <p class="mh-tag-meta">{{ hashtags.tags.length }} tags across the archive, most used first</p>
+    <div class="mh-nexus-tags mh-tag-cloud">
+      {% set top = hashtags.tags[0].count %}
+      {% for t in hashtags.tags %}
+        <a class="tag" href="{{ t.url }}" style="font-size: {{ (0.8 + 0.9 * (t.count / top)) | round(2) }}rem">#{{ t.name }}<span class="mh-via">{{ t.count }}</span></a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No hashtags yet. Write #anything in a note in Obsidian and publish it.</p>
+  {% endif %}
+</div>

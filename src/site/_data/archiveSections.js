@@ -8,6 +8,8 @@ const path = require("path");
 const ALWAYS = ["Daily Entry", "Other Essays", "Things of Interest"];
 // Shown last in the list and linking to the media page (every photograph) instead of a folder page.
 const MEDIA = { name: "Media", folder: "", slug: "media", href: "/media/" };
+// Every hashtag, linking to /tags/ (each tag has its own page there).
+const TAGS = { name: "Tags", folder: "", slug: "tags", href: "/tags/" };
 const HIDDEN = ["photos", "media"];
 const NOTES = path.join(__dirname, "..", "notes");
 
@@ -32,5 +34,5 @@ module.exports = function () {
       return { name, folder, slug: slug(name) };
     })
     .filter((s) => (seen.has(s.slug) ? false : seen.add(s.slug)))
-    .concat([MEDIA]);
+    .concat([MEDIA, TAGS]);
 };

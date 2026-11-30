@@ -1,0 +1,32 @@
+---
+pagination:
+  data: hashtags.tags
+  size: 1
+  alias: tag
+permalink: "/tags/{{ tag.slug }}/"
+---
+<div class="mh-sec mh-tagpage">
+  <p class="mh-tag-meta">
+    <a href="/tags/">all tags</a> //
+    {{ tag.count }} {% if tag.count == 1 %}note{% else %}notes{% endif %} tagged <span class="mh-tag-name">#{{ tag.name }}</span>
+  </p>
+  <ul class="mh-feat">
+    {% for n in tag.notes %}
+      <li>
+        <a class="mh-t internal-link" href="{{ n.url }}">{{ n.title }}</a>
+        {% if n.description %}<p>{{ n.description }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if tag.neighbours.length %}
+    <div class="mh-nexus">
+      <div class="mh-rel-title">nexus</div>
+      <p class="mh-nexus-note">tags that turn up alongside #{{ tag.name }}, with how many notes they share</p>
+      <div class="mh-nexus-tags">
+        {% for t in tag.neighbours %}
+          <a class="tag" href="{{ t.url }}">#{{ t.name }}<span class="mh-via">{{ t.shared }}</span></a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>

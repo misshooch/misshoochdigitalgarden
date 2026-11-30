@@ -1,16 +1,18 @@
-{% if tags and not isFallbackIndex and not isAzPage and not isPhotosPage and not isSectionPage %}
+{% if not isFallbackIndex and not isAzPage and not isPhotosPage and not isSectionPage and not isTagPage %}
+{% set relatedList = page.url | relatedByTags(8) %}
+{% if relatedList.length %}
 <div class="mh-related">
   <div class="mh-rel-title">related</div>
   <ul class="mh-rel-list">
-    {% for item in collections.note %}
-      {% if item.data["dg-publish"] and not item.data.hide and item.url != page.url and "gardenEntry" not in item.data.tags %}
-        {% for t in tags %}
-          {% if t != "note" and t != "gardenEntry" and t in item.data.tags %}
-            <li><a class="internal-link" href="{{ item.url }}">{{ item.data.title or item.fileSlug }}</a> <span class="mh-via">#{{ t }}</span></li>
-          {% endif %}
-        {% endfor %}
-      {% endif %}
+    {% for item in relatedList %}
+      <li>
+        <a class="internal-link" href="{{ item.url }}"{% if item.description %} title="{{ item.description }}"{% endif %}>{{ item.title }}</a>
+        {% if item.shared.length > 1 %}<span class="mh-rel-count">{{ item.shared.length }} shared</span>{% endif %}
+        <span class="mh-rel-tags">{% for t in item.shared %}<a class="mh-via" href="{{ t.url }}">#{{ t.name }}</a>{% endfor %}</span>
+      </li>
     {% endfor %}
   </ul>
+  <a class="mh-rel-all" href="/tags/">all tags &rarr;</a>
 </div>
+{% endif %}
 {% endif %}
