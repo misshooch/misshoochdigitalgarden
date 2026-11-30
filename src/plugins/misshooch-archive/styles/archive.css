@@ -317,6 +317,26 @@ html[data-skin="cyber"] body.markdown-preview-view .content .mh-az-grid h2::befo
 .mh-rel-list li { padding: 3px 0; border-bottom: 1px dotted var(--mh-line); }
 .mh-rel-list li:nth-child(n + 9) { display: none; }
 .mh-via { color: var(--mh-dim); font: 10px var(--mh-mono); margin-left: 4px; }
+/* related: posts sharing the most hashtags first; each tag links to its page */
+.mh-rel-count { font: 10px var(--mh-mono); color: var(--mh-accent); margin-left: 4px; }
+.mh-rel-tags { display: block; line-height: 1.3; }
+.mh-rel-tags .mh-via { margin: 0 6px 0 0; text-decoration: none; }
+.mh-rel-tags .mh-via:hover, a.mh-via:hover { color: var(--mh-accent); }
+.mh-rel-all { display: inline-block; margin-top: 4px; font: 11px var(--mh-mono); color: var(--mh-dim); text-decoration: none; }
+.mh-rel-all:hover { color: var(--mh-accent); }
+html body.markdown-preview-view .content a.tag[href] { text-decoration: none; cursor: pointer; }
+html body.markdown-preview-view .content a.tag[href]:hover { color: var(--mh-accent); border-color: var(--mh-accent); }
+
+/* tag pages: /tags/<slug>/ and /tags/ */
+.mh-tag-meta { font: 12.5px/1.5 var(--mh-mono); color: var(--mh-dim); margin: 0 0 10px; }
+.mh-tag-meta a { color: var(--mh-dim); }
+.mh-tag-meta a:hover { color: var(--mh-accent); }
+.mh-tag-name { color: var(--mh-accent); }
+.mh-nexus { margin-top: 2em; padding-top: 10px; border-top: 1px solid var(--mh-line); }
+.mh-nexus-note { font: 12px var(--mh-mono); color: var(--mh-dim); margin: 0 0 8px; }
+.mh-nexus-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
+.mh-nexus-tags a.tag .mh-via { margin-left: 5px; }
+.mh-tag-cloud a.tag { line-height: 1.2; }
 html body.markdown-preview-view .sidebar .backlink-title,
 html body.markdown-preview-view .sidebar .toc-title { font-family: var(--mh-ui); letter-spacing: 0.08em; color: var(--mh-accent); }
 html body.markdown-preview-view .sidebar .backlink-card { border-bottom: 1px dotted var(--mh-line); }
