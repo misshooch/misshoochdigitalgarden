@@ -143,6 +143,8 @@ function renderGraph(graphData, containerId, isFullScreen) {
     const mutedColor = resolveColor(getCssVar('--dg-graph-node-color-muted') || getCssVar('--graph-muted') || '#ccc');
     const textColor = resolveColor(getCssVar('--dg-graph-label-color') || getCssVar('--text-normal') || '#eee');
     const bodyFont = getComputedStyle(document.body).fontFamily || 'Sans-Serif';
+    // Hashtags are hubs: drawn as diamonds in the accent colour
+    const tagColor = resolveColor(getCssVar('--mh-accent') || getCssVar('--interactive-accent') || getCssVar('--text-accent') || '#5dff8a');
 
     const degreeMap = buildDegreeMap(graphData.links);
 
@@ -150,7 +152,7 @@ function renderGraph(graphData, containerId, isFullScreen) {
         ...n,
         text: htmlDecode(n.title),
     }));
-    const links = graphData.links.map(l => ({ source: l.source, target: l.target }));
+    const links = graphData.links.map(l => ({ source: l.source, target: l.target, tag: !!l.tag }));
 
     // D3 Force Simulation — stronger repel for full graph to spread nodes
     const chargeStrength = isFullScreen ? -300 : -100;
@@ -239,10 +241,16 @@ function renderGraph(graphData, containerId, isFullScreen) {
         gfx.hitArea = new Circle(0, 0, r + 2);
         gfx._nodeId = n.id;
 
-        // Draw node circle — current node gets main color, others get muted
-        const nodeColor = n.current ? color : mutedColor;
+        // Draw node circle — current node gets main color, others get muted.
+        // Hashtag nodes are diamonds in the accent colour.
+        const nodeColor = n.tag ? tagColor : (n.current ? color : mutedColor);
         gfx.beginFill(nodeColor);
-        gfx.drawCircle(0, 0, r);
+        if (n.tag) {
+            const d = r + 1;
+            gfx.drawPolygon([0, -d, d, 0, 0, d, -d, 0]);
+        } else {
+            gfx.drawCircle(0, 0, r);
+        }
         gfx.endFill();
 
         if (n.current) {
@@ -395,7 +403,8 @@ function renderGraph(graphData, containerId, isFullScreen) {
 
             l.currentAlpha = lerp(l.currentAlpha, l.targetAlpha, smoothing);
 
-            linkGfx.lineStyle(1, l.active ? color : mutedColor, l.currentAlpha);
+            const isTagLink = l.simulationData.tag;
+            linkGfx.lineStyle(isTagLink ? 0.6 : 1, l.active ? (isTagLink ? tagColor : color) : mutedColor, isTagLink ? l.currentAlpha * 0.7 : l.currentAlpha);
             linkGfx.moveTo(src.x, src.y);
             linkGfx.lineTo(tgt.x, tgt.y);
         }

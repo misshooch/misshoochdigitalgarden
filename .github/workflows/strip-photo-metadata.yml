@@ -1,6 +1,7 @@
-# Photo privacy: whenever photos are published (from Obsidian or anywhere
-# else), remove their location (GPS) and camera metadata and commit the
-# cleaned files back. The live site is also cleaned during every build, so a
+# Photo privacy and size: whenever photos are published (from Obsidian or
+# anywhere else), shrink any over 2000px (src/helpers/resizePhotos.js), then
+# remove their location (GPS) and camera metadata and commit the cleaned
+# files back. The live site is also cleaned during every build, so a
 # photo is never served with its location even before this finishes.
 # Script: src/helpers/stripImageMetadata.js (no install needed).
 name: Strip photo metadata
@@ -40,6 +41,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install sharp for resizing
+        run: npm ci --no-audit --no-fund
+      - name: Shrink photos larger than 2000px
+        run: node src/helpers/resizePhotos.js src/site
       - name: Remove location and camera data from photos
         run: node src/helpers/stripImageMetadata.js src/site
       - name: Commit cleaned photos
@@ -51,6 +57,6 @@ jobs:
           git config user.name "photo-privacy-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A src/site
-          git commit -m "Remove location data from photos"
+          git commit -m "Resize photos and remove location data"
           git pull --rebase origin main
           git push
