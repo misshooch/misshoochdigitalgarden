@@ -354,11 +354,45 @@ async function computeGraph(data) {
   // Store enriched basesNotes for the markdown-it plugin to use
   exports._basesNotesWithLinks = basesNotes;
 
+  // --- Pass 4: hashtags as nodes, joined to every note that uses them ---
+  // Kept out of neighbors/backLinks so they never show up as backlinks.
+  addTagNodes(nodes, links);
+
   return {
     homeAlias,
     nodes,
     links,
   };
+}
+
+function addTagNodes(nodes, links) {
+  let index;
+  try {
+    index = require("./hashtags").getIndex();
+  } catch (e) {
+    return;
+  }
+  let nextId = Object.values(nodes).reduce((m, n) => Math.max(m, n.id), -1) + 1;
+  for (const tag of index.tags) {
+    const members = tag.notes.map((n) => nodes[n.url]).filter(Boolean);
+    if (members.length === 0) continue;
+    const id = nextId++;
+    nodes[tag.url] = {
+      id,
+      title: "#" + tag.name,
+      url: tag.url,
+      group: "tag",
+      tag: true,
+      home: false,
+      outBound: [],
+      neighbors: [],
+      backLinks: [],
+      size: members.length,
+      hide: false,
+      private: false,
+    };
+    for (const n of members) links.push({ source: n.id, target: id, tag: true });
+  }
 }
 
 exports.wikiLinkRegex = wikiLinkRegex;

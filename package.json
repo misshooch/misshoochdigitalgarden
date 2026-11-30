@@ -13,6 +13,7 @@
         "get-theme": "node src/site/get-theme.js",
         "build": "npm-run-all get-theme --parallel build:*",
         "strip-photos": "node src/helpers/stripImageMetadata.js src/site",
+        "resize-photos": "node src/helpers/resizePhotos.js src/site",
         "test": "vitest run --exclude \"src/plugins/!(dg-*)/**\""
     },
     "keywords": [],
