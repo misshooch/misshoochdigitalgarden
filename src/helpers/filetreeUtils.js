@@ -30,6 +30,13 @@ const naturalCompare = (a, b) => {
   return 0;
 };
 
+// "02-11-2026" or "02-11-2026.md" -> 20261102; anything else -> 0.
+// The whole name must be the date, so titles that merely contain one sort A to Z.
+const dateKey = (name) => {
+  const m = String(name).match(/^(\d{1,2})[-.](\d{1,2})[-.](\d{4})(\.md)?$/);
+  return m ? Number(m[3] + m[2].padStart(2, "0") + m[1].padStart(2, "0")) : 0;
+};
+
 const sortTree = (unsorted, navigationOrder, currentPath) => {
   const orderList = navigationOrder && navigationOrder[currentPath];
 
@@ -43,6 +50,12 @@ const sortTree = (unsorted, navigationOrder, currentPath) => {
     const b_is_note = b.indexOf(".md") > -1;
     if (a_is_note && !b_is_note) return 1;
     if (!a_is_note && b_is_note) return -1;
+    // Notes named like a date (02-11-2026) go newest first, ahead of
+    // anything else; everything else keeps the natural A to Z order.
+    const a_date = dateKey(a);
+    const b_date = dateKey(b);
+    if (a_date && b_date) return b_date - a_date;
+    if (a_date || b_date) return a_date ? -1 : 1;
     return naturalCompare(a, b);
   };
 
