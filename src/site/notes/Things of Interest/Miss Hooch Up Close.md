@@ -10,9 +10,7 @@ I do not know what I am doing, but I hope the more I do - the more things will t
 > [!NOTE] Contact me: swagatronic3000@gmail.com
 > I have deactivated instagram so if you wish to contact me for a chat, prank, jape, jest, rouse, puzzle or anything whimsical, informative or emotional. Please send me an email. I would love to correspond <3
 
-On this website you will see the proto-person Miss Hooch develop through their [[Daily Entry\|Daily Entry]]. 
-
-It includes [other essays](https://www.misshooch.com/sections/other-essays/) and [things of interest](https://www.misshooch.com/sections/things-of-interest/) which hopefully will be bulked up in the foreseeable. 
+On this website you will see the proto-person Miss Hooch develop through their Daily Entry. I intend to add and write other essays and store up things of interest. I am just acquainting myself with this process. A deep dive into me - a wreck, but maybe with something interesting to say every now and then. 
 
 >enjoy, slayers <3
 
