@@ -4,7 +4,7 @@
 
 
 - [ ] [[November Photos\|November Photos]]
-- [ ] [[November Music\|November Music]]
+- [ ] [[Music/November Music\|November Music]]
 
 
 > [!mandala] hooch
